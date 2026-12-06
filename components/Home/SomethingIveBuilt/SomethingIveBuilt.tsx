@@ -34,7 +34,7 @@ export default function SomethingIveBuilt() {
         <div className="bg-gray-400 h-[0.2px] w-full xl:w-1/3 md:w-1/2"></div>
       </div>
 
-      <div className="flex flex-col   xl:space-y-36 space-y-8 md:space-y-28">
+      <div className="flex flex-col-reverse xl:space-y-reverse xl:space-y-36 space-y-reverse space-y-8 md:space-y-reverse md:space-y-28">
         {/* // ?  Project  1*/}
         <div
           data-aos="fade-up"
@@ -534,6 +534,141 @@ export default function SomethingIveBuilt() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* // ? Project 6 */}
+        <ProjectCard
+          image="/ecommerce-project.jpg"
+          url="https://ecstore-front.vercel.app"
+          title="Storefront - E-commerce Store"
+          imageOnLeft={false}
+          description={
+            <>
+              A <span className="text-AAsecondary">simple e-commerce</span>{' '}
+              store with a <span className="text-AAsecondary">product catalog</span>,{' '}
+              <span className="text-AAsecondary">shopping cart</span>,{' '}
+              <span className="text-AAsecondary">checkout</span> and{' '}
+              <span className="text-AAsecondary">order management</span>, built
+              with <span className="text-AAsecondary">Next.js</span> and{' '}
+              <span className="text-AAsecondary">Express.js</span> with{' '}
+              <span className="text-AAsecondary">JWT</span> authentication.
+            </>
+          }
+          tech={['Next.js', 'TypeScript', 'Express.js', 'MongoDB', 'JWT']}
+        />
+
+        {/* // ? Project 7 */}
+        <ProjectCard
+          image="/booking-project.jpg"
+          url="https://green-arena-turf.vercel.app"
+          title="Green Arena Turf - Booking System"
+          imageOnLeft
+          description={
+            <>
+              A <span className="text-AAsecondary">booking management system</span>{' '}
+              for a floodlit 5-a-side and 7-a-side turf: players{' '}
+              <span className="text-AAsecondary">book time slots</span>, follow{' '}
+              <span className="text-AAsecondary">live scores</span> and manage{' '}
+              <span className="text-AAsecondary">their bookings</span>, with{' '}
+              <span className="text-AAsecondary">availability</span> handling to
+              prevent double-bookings.
+            </>
+          }
+          tech={['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB']}
+        />
+      </div>
+    </div>
+  )
+}
+
+function ProjectCard({
+  image,
+  title,
+  description,
+  tech,
+  imageOnLeft,
+  url,
+}: {
+  url: string
+  image: string
+  title: string
+  description: React.ReactNode
+  tech: string[]
+  imageOnLeft: boolean
+}) {
+  const router = useRouter()
+  return (
+    <div
+      data-aos="fade-up"
+      className="relative md:grid md:grid-cols-12 w-full md:h-96"
+    >
+      {/* Image */}
+      <div className="hidden bg-AAprimary z-10 py-4 absolute md:grid grid-cols-12 w-full h-full content-center">
+        <div
+          className={`relative rounded w-full h-full col-span-7 ${
+            imageOnLeft ? '' : 'col-start-6'
+          }`}
+        >
+          <a href={url} target="_blank" rel="noreferrer">
+            <div className="absolute w-full h-full rounded bg-AAprimary transition-opacity opacity-30 hover:opacity-0 hover:cursor-pointer duration-300"></div>
+          </a>
+          <Img
+            src={image}
+            alt={`${title} screenshot`}
+            className="w-full rounded h-full object-cover"
+          />
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="md:absolute py-4 md:grid md:grid-cols-12 w-full h-full content-center">
+        <div className="absolute w-full h-full bg-opacity-70 z-0">
+          <div className="relative w-full h-full">
+            <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
+            <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
+            <Img src={image} alt={`${title} screenshot`} className="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div
+          className={`px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6 col-span-8 flex flex-col items-start space-y-3 ${
+            imageOnLeft
+              ? 'md:items-end xl:col-start-7 col-start-5'
+              : 'md:order-1'
+          }`}
+        >
+          <div className={`flex flex-col space-y-1 z-10 ${imageOnLeft ? 'md:items-end' : ''}`}>
+            <span className="text-AAsecondary text-base">Featured Project</span>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <span className="md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
+                {title}
+              </span>
+            </a>
+          </div>
+          <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6 z-10">
+            <p
+              className={`text-gray-300 md:text-gray-400 text-left ${
+                imageOnLeft ? 'md:text-right' : ''
+              }`}
+            >
+              {description}
+            </p>
+          </div>
+          <ul
+            className={`flex flex-wrap w-full text-gray-300 md:text-gray-400 text-sm font-Text2 ${
+              imageOnLeft ? 'md:justify-end' : 'md:justify-start'
+            }`}
+          >
+            {tech.map((t) => (
+              <span key={t} className="pr-4 z-10">
+                {t}
+              </span>
+            ))}
+          </ul>
+          <div className="z-10 flex flex-row space-x-5">
+            <a href={url} target="_blank" rel="noreferrer">
+              <ExternalLink url={url} router={router} />
+            </a>
           </div>
         </div>
       </div>

@@ -3,11 +3,10 @@ import { motion } from '../../../node_modules/framer-motion/dist/framer-motion'
 import ArrowIcon from '../../Icons/ArrowIcon'
 import Swop from './Descriptions/Swop'
 import Bayshore from './Descriptions/Bayshore'
-import Halalkabab from './Descriptions/Halalkabab'
 import Nazaara from './Descriptions/Nazaara'
 import Butterfly from './Descriptions/Butterfly'
-import MakeYourQRCode from './Descriptions/MakeYourQRCode'
 import TripLaw from './Descriptions/TripLaw'
+import Project, { projects } from './Descriptions/Project'
 
 export default function WhereIHaveWorked() {
   const barRef = useRef<HTMLDivElement>(null)
@@ -21,19 +20,19 @@ export default function WhereIHaveWorked() {
         return <Swop />
       case 'Bayshore':
         return <Bayshore />
-      case 'Halalkabab':
-        return <Halalkabab />
       case 'Nazaara':
         return <Nazaara />
-      case 'MakeYourQRCode':
-        return <MakeYourQRCode />
       case 'TripLaw':
         return <TripLaw />
       default:
-        return <Butterfly />
+        return projects[DescriptionJob] ? (
+          <Project {...projects[DescriptionJob]} />
+        ) : (
+          <Butterfly />
+        )
     }
   }
-  const [DescriptionJob, setDescriptionJob] = useState('Butterfly')
+  const [DescriptionJob, setDescriptionJob] = useState('Booking')
   return (
     <div
       data-aos="fade-up"
@@ -70,40 +69,20 @@ export default function WhereIHaveWorked() {
   )
 }
 
-const CompaniesBar = (props) => {
-  const [barPosition, setBarPosition] = useState<Number>(-8) // Green bar position by the default it's -20px
-  const [barAbovePosition, setBarAbovePosition] = useState<Number>(0)
-  const [
-    companyNameBackgroundColorGreen,
-    setCompanyNameBackgroundColorGreen,
-  ] = useState<boolean[]>([true, false, false, false, false, false, false])
-  const CompanyButton = (props) => {
-    return (
-      <button
-        onClick={() => {
-          setBarPosition(props.BarPosition)
-          setBarAbovePosition(props.BarAvobePosition)
-          props.setDescriptionJob(props.DescriptionJob)
-          setCompanyNameBackgroundColorGreen(
-            props.CompanyNameBackgroundColorGreen,
-          )
-        }}
-        className={`flex-none sm:text-sm text-xs text-center md:text-left  hover:text-AAsecondary
-             hover:bg-ResumeButtonHover rounded  font-mono  
-             py-3 md:pl-6 md:px-4 md:w-44 w-32 duration-500
-             ${
-               companyNameBackgroundColorGreen[
-                 props.ButtonOrderOfcompanyNameBackgroundColorGreen
-               ]
-                 ? 'bg-ResumeButtonHover text-AAsecondary'
-                 : 'text-gray-500'
-             }`}
-      >
-        {props.CompanyName}
-      </button>
-    )
-  }
+const ENTRIES = [
+  { key: 'Booking', name: 'Booking System' },
+  { key: 'Ecommerce', name: 'E-commerce Store' },
+  { key: 'Butterfly', name: 'Butterfly V2.0' },
+  { key: 'Swop', name: 'Swop V2.0' },
+  { key: 'Bayshore', name: 'Bayshore V3.0' },
+  { key: 'Nazaara', name: 'Nazaara' },
+  { key: 'TripLaw', name: 'Trip Law' },
+]
+const STEP_Y = 44 // px between desktop buttons
+const STEP_X = 128 // px between mobile buttons
 
+const CompaniesBar = (props) => {
+  const [active, setActive] = useState(0)
   return (
     <div
       id="WhereIhaveWorkedSection"
@@ -113,141 +92,41 @@ const CompaniesBar = (props) => {
     >
       {/* // ? left bar Holder */}
       <div
-        className=" hidden md:block bg-gray-500 relative h-0.5 w-34 md:h-[297px] translate-y-1 md:w-0.5  
+        className=" hidden md:block bg-gray-500 relative h-0.5 w-34 md:w-0.5 translate-y-1
         rounded md:order-1 order-2  "
+        style={{ height: ENTRIES.length * 42.4 }}
       >
-        {/* // ? animated left bar */}
         <motion.div
-          animate={{ y: barPosition }}
-          // ref={barRef}
+          animate={{ y: active * STEP_Y - 8 }}
           className={`absolute w-10 h-0.5 md:w-0.5 md:h-12 rounded bg-AAsecondary `}
         ></motion.div>
       </div>
-      {/* // ? Companies name as buttons */}
+      {/* // ? Names as buttons */}
       <div className="flex flex-col md:order-2 order-1 space-y-1 pl-8 md:pl-0 ">
         <div className="flex flex-row md:flex-col">
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={0}
-            CompanyName="Butterfly V2.0"
-            BarPosition={-12}
-            BarAvobePosition={1}
-            DescriptionJob="Butterfly"
-            CompanyNameBackgroundColorGreen={[
-              true,
-              false,
-              false,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={1}
-            CompanyName="Swop V2.0"
-            BarPosition={32}
-            BarAvobePosition={129}
-            DescriptionJob="Swop"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              true,
-              false,
-              false,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={2}
-            CompanyName="Bayshore V3.0"
-            BarPosition={76}
-            BarAvobePosition={257}
-            DescriptionJob="Bayshore"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              true,
-              false,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={3}
-            CompanyName="Halal Kabab"
-            BarPosition={120}
-            BarAvobePosition={385}
-            DescriptionJob="Halalkabab"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              false,
-              true,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={4}
-            CompanyName="Nazaara"
-            BarPosition={164}
-            BarAvobePosition={513}
-            DescriptionJob="Nazaara"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              false,
-              false,
-              true,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={5}
-            CompanyName="Trip Law"
-            BarPosition={208}
-            BarAvobePosition={641}
-            DescriptionJob="TripLaw"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              false,
-              false,
-              false,
-              true,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={6}
-            CompanyName="QR Code"
-            BarPosition={252}
-            BarAvobePosition={769}
-            DescriptionJob="MakeYourQRCode"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              false,
-              false,
-              false,
-              false,
-              true,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
+          {ENTRIES.map((e, i) => (
+            <button
+              key={e.key}
+              onClick={() => {
+                setActive(i)
+                props.setDescriptionJob(e.key)
+              }}
+              className={`flex-none sm:text-sm text-xs text-center md:text-left  hover:text-AAsecondary
+             hover:bg-ResumeButtonHover rounded  font-mono  
+             py-3 md:pl-6 md:px-4 md:w-44 w-32 duration-500
+             ${
+               active === i
+                 ? 'bg-ResumeButtonHover text-AAsecondary'
+                 : 'text-gray-500'
+             }`}
+            >
+              {e.name}
+            </button>
+          ))}
         </div>
         <div className="block md:hidden h-0.5 rounded bg-gray-500">
           <motion.div
-            animate={{ x: barAbovePosition }}
+            animate={{ x: active * STEP_X }}
             className="w-[128px] h-0.5 rounded bg-AAsecondary"
           ></motion.div>
         </div>
