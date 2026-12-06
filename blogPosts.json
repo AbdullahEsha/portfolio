@@ -11,7 +11,11 @@
       "category": "GitHub",
       "image": "/blog/git-commands.jpg",
       "slug": "10-git-commands-every-developer-should-know",
-      "tags": ["Git", "Version Control", "Collaboration"]
+      "tags": [
+        "Git",
+        "Version Control",
+        "Collaboration"
+      ]
     },
     {
       "id": 2,
@@ -24,7 +28,11 @@
       "category": "React",
       "image": "/blog/practice-react-js.jpg",
       "slug": "setting-up-react-project-with-best-practices",
-      "tags": ["React", "Best Practices", "Setup"]
+      "tags": [
+        "React",
+        "Best Practices",
+        "Setup"
+      ]
     },
     {
       "id": 3,
@@ -37,7 +45,11 @@
       "category": "cPanel",
       "image": "/blog/cpanel-setup.jpg",
       "slug": "optimizing-cpanel-server-for-wordpress",
-      "tags": ["cPanel", "WordPress", "Optimization"]
+      "tags": [
+        "cPanel",
+        "WordPress",
+        "Optimization"
+      ]
     },
     {
       "id": 4,
@@ -50,7 +62,11 @@
       "category": "Docker",
       "image": "/blog/docker-setup.png",
       "slug": "docker-compose-for-local-development",
-      "tags": ["Docker", "Development", "Compose"]
+      "tags": [
+        "Docker",
+        "Development",
+        "Compose"
+      ]
     },
     {
       "id": 5,
@@ -63,7 +79,11 @@
       "category": "Next.js",
       "image": "/blog/router-guide-next-js.png",
       "slug": "nextjs-13-app-router-complete-guide",
-      "tags": ["Next.js", "React", "Routing"]
+      "tags": [
+        "Next.js",
+        "React",
+        "Routing"
+      ]
     },
     {
       "id": 6,
@@ -76,7 +96,11 @@
       "category": "Laravel",
       "image": "/blog/laravel-project.jpg",
       "slug": "laravel-10-whats-new-and-improved",
-      "tags": ["Laravel", "PHP", "Framework"]
+      "tags": [
+        "Laravel",
+        "PHP",
+        "Framework"
+      ]
     },
     {
       "id": 7,
@@ -89,7 +113,62 @@
       "category": "AWS",
       "image": "/blog/aws-guide.png",
       "slug": "aws-ec2-deployment-guide-nodejs-applications",
-      "tags": ["AWS", "EC2", "Node.js"]
+      "tags": [
+        "AWS",
+        "EC2",
+        "Node.js"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "What Working With AI Tools Taught Me About Being a Better Engineer",
+      "date": "November 12, 2026",
+      "readTime": "6 min read",
+      "category": "AI",
+      "image": "/blog/ai-better-engineer.png",
+      "slug": "what-working-with-ai-tools-taught-me-about-being-a-better-engineer",
+      "tags": [
+        "AI",
+        "Developer Productivity",
+        "Career"
+      ],
+      "content": "<p>I did not expect an AI assistant to change how I think about my own job. I expected faster boilerplate. What I got was a mirror, and it showed me which parts of engineering are typing and which parts are judgment.</p>\n\n<h2>The Typing Was Never the Hard Part</h2>\n<p>Most of my day as a full stack developer used to be translating a decision I had already made into code. Create the route, write the query, wire the form, add the types. AI tools are very good at that translation. The first week felt like magic. The second week I noticed something uncomfortable: when the tool handed me working code, I still had to answer whether it was the right code.</p>\n\n<h2>Reading Became the Real Skill</h2>\n<p>Reviewing is harder than writing, because you cannot hide behind effort. When I wrote something myself I knew why every line was there. When a tool writes it, I have to rebuild that understanding fast. I now read generated code the way I read a pull request from a new teammate: kindly, but with questions. Why this data structure? What happens when the list is empty? What happens when two requests arrive at the same time?</p>\n\n<h2>It Is Confidently Wrong Sometimes</h2>\n<p>The most dangerous output is not the code that fails. It is the code that runs, passes the happy path, and quietly does the wrong thing. A query that works on ten rows and falls over on ten million. A cache that never invalidates. An auth check that looks right but misses one route. Working on large systems with big databases has taught me that the details tools skip are exactly the details production punishes.</p>\n\n<h2>How I Use It Now</h2>\n<ul>\n<li>I decide the design first, then ask for help implementing it.</li>\n<li>I ask it to explain code I do not understand instead of pasting it and hoping.</li>\n<li>I never merge anything I could not explain to a teammate.</li>\n<li>I write the tests that describe what correct means, and let the tool help fill in the rest.</li>\n</ul>\n\n<h2>What I Think This Means for Developers</h2>\n<p>I am not worried that these tools will replace engineers who understand systems. I am more worried about engineers who stop understanding systems because the tool made it unnecessary for a while. Debugging at two in the morning does not care who wrote the code. You still have to know how requests flow, where data lives, and why something is slow.</p>\n\n<p>So my advice is simple. Use the tools, enjoy the speed, and keep building the part they cannot give you: taste, context, and responsibility for what ships.</p>",
+      "author": "Abdullah Esha",
+      "authorImage": "/abdullah-circle.png"
+    },
+    {
+      "id": 9,
+      "title": "Machine Learning Without the Math Panic: A Full Stack Developer's Starting Point",
+      "date": "November 26, 2026",
+      "readTime": "8 min read",
+      "category": "Machine Learning",
+      "image": "/blog/ml-for-web-devs.png",
+      "slug": "machine-learning-without-the-math-panic-full-stack-developer",
+      "tags": [
+        "Machine Learning",
+        "Python",
+        "Full Stack"
+      ],
+      "content": "<p>For a long time I treated machine learning as someone else's department. It looked like a wall of math and Greek letters. Then I realized that, as a web developer, I already understood most of what makes it useful: data in, data out, and a service in the middle.</p>\n\n<h2>A Model Is Just a Function You Did Not Write</h2>\n<p>In normal programming I write the rules. If the order total is over a limit, flag it. In machine learning I show the computer many examples and it finds the rules itself. The result is a function. You give it inputs, it gives you a prediction. Everything else is about how well that function was learned.</p>\n\n<h2>The Four Words That Matter First</h2>\n<ul>\n<li>Features: the inputs you give the model, like age, price or message length.</li>\n<li>Labels: the answers you already know for your training examples.</li>\n<li>Training: letting the model adjust itself to match features to labels.</li>\n<li>Overfitting: when the model memorizes your examples instead of learning the pattern, so it fails on new data.</li>\n</ul>\n\n<h2>Your First Model in a Few Lines</h2>\n<p>You do not need a GPU or a PhD to feel how this works. Here is a tiny example with scikit-learn that learns to separate two kinds of flowers from measurements.</p>\n\n<pre><code>from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\nprint(model.score(X_test, y_test))</code></pre>\n\n<p>The important line is the split. Always keep some data the model never saw during training. Testing on the same data you trained on is like grading a student with the exact questions they memorized.</p>\n\n<h2>Where a Web Developer Shines</h2>\n<p>The model is the small part. The real work is everything around it: collecting clean data, serving predictions through an API, caching results, handling slow responses, logging what the model said and why, and updating it without breaking users. That is ordinary backend engineering, and it is where many ML projects actually fail.</p>\n\n<h2>Serving It Like Any Other Service</h2>\n<p>The simplest path is to wrap the trained model in a small API, for example with FastAPI, and call it from your Node or Next.js backend like any other service. Treat it as a dependency that can be slow or wrong. Add timeouts, add a fallback, and never let a bad prediction be the only thing between a user and a decision.</p>\n\n<h2>Where I Would Start</h2>\n<p>Pick a boring problem with data you already have. Predict which support tickets are urgent, group similar products, or flag unusual orders. Get a simple baseline working before you reach for anything fancy. A simple model you understand and can deploy beats a complicated one that lives in a notebook.</p>",
+      "author": "Abdullah Esha",
+      "authorImage": "/abdullah-circle.png"
+    },
+    {
+      "id": 10,
+      "title": "Where AI Fits in Healthcare Software, and Where It Should Stay Out",
+      "date": "December 5, 2026",
+      "readTime": "7 min read",
+      "category": "AI",
+      "image": "/blog/ai-in-healthcare.png",
+      "slug": "where-ai-fits-in-healthcare-software-and-where-it-should-stay-out",
+      "tags": [
+        "AI",
+        "Healthcare",
+        "Architecture"
+      ],
+      "content": "<p>I spend my days building a large hospital management system, so I think about AI in healthcare differently from someone reading headlines. I do not see a robot doctor. I see queues, forms, records, and a lot of people who are tired and busy. This post is my own opinion, not a description of any product I work on.</p>\n\n<h2>Start With the Boring Problems</h2>\n<p>The best places for AI in hospital software are not dramatic. They are the repetitive things that eat human time: searching long records, summarizing a history before a visit, spotting duplicate patient entries, predicting appointment no-shows, or catching a typo in a medicine name before it becomes a problem. Small wins, repeated thousands of times, are worth more than one impressive demo.</p>\n\n<h2>Data Quality Comes Before Models</h2>\n<p>A model learns from what you feed it. In real systems data is messy: missing fields, inconsistent spellings, entries made in a hurry. If the foundation is shaky, the smartest model will confidently learn the wrong lessons. Good indexing, clean schemas, validation at the edge, and a clear event history matter more than the algorithm you pick.</p>\n\n<h2>Event-Driven Systems Make This Easier</h2>\n<p>When a system publishes events, such as a patient registered or a result recorded, new capabilities can listen without rewriting the core. A prediction service can subscribe, score what it sees, and publish a suggestion back. The core system stays stable and the intelligent part stays optional. That separation is healthy, because you can switch the smart feature off without stopping the hospital.</p>\n\n<h2>Where It Should Stay Out</h2>\n<ul>\n<li>Final decisions about a person's care. A suggestion is fine, an autonomous verdict is not.</li>\n<li>Anything without a clear audit trail of what was suggested, when, and from which data.</li>\n<li>Places where a wrong answer is cheap for the software and expensive for a human.</li>\n<li>Sensitive records without strict access control, consent and privacy rules.</li>\n</ul>\n\n<h2>Humans Stay in the Loop</h2>\n<p>The design principle I keep coming back to is simple: AI proposes, a person disposes. The interface should make it easy to see why a suggestion was made, easy to ignore it, and easy to report that it was wrong. That feedback is also the best training data you will ever get.</p>\n\n<h2>Security Is Part of the Feature</h2>\n<p>Medical data is some of the most sensitive information that exists. Strong authentication, single sign-on, careful permissions, and logging are not extras you add after the model works. They are the reason people are allowed to trust the system at all.</p>\n\n<p>I am excited about what AI can do for public healthcare, especially where staff are stretched thin. But I want it built slowly, tested honestly, and always in service of the people on both sides of the desk.</p>",
+      "author": "Abdullah Esha",
+      "authorImage": "/abdullah-circle.png"
     }
   ]
 }
