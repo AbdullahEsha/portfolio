@@ -34,6 +34,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     { path: "/", changefreq: "monthly", priority: "1.0" },
     { path: "/blog", lastmod: latestPost, changefreq: "weekly", priority: "0.8" },
     { path: "/resume.pdf", changefreq: "monthly", priority: "0.8" },
+    { path: "/cv.pdf", changefreq: "monthly", priority: "0.8" },
     ...posts.map((post) => ({
       path: `/blog/${post.slug}`,
       lastmod: toIsoDate(post.date),

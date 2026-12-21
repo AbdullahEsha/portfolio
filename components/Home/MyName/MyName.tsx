@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import ResumeDownloadButtons from "../../CustomComponents/ResumeDownloadButtons";
 export default function MyName(props: { finishedLoading: boolean }) {
   const router = useRouter();
   return (
@@ -110,11 +111,7 @@ export default function MyName(props: { finishedLoading: boolean }) {
         }}
         className="mt-12"
       >
-        <a href={"/resume.pdf"} target={"_blank"} rel="noreferrer">
-          <button className="bg-AAprimary text-AAsecondary border rounded px-4 sm:px-8 py-3 sm:py-4 border-AAsecondary">
-            Check out my resume!
-          </button>
-        </a>
+        <ResumeDownloadButtons />
       </motion.div>
     </div>
   );

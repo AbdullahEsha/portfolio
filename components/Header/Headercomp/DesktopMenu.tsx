@@ -3,6 +3,7 @@ import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
 import { Link as ReactScrollLink } from "react-scroll";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import ResumeDropdown from "./ResumeDropdown";
 
 export default function DesktopMenu(props: { finishedLoading: boolean }) {
   const pathname = usePathname();
@@ -44,7 +45,7 @@ export default function DesktopMenu(props: { finishedLoading: boolean }) {
           duration={200}
         >
           &gt; {number}.{" "}
-          <span className="text-white hover:cursor-pointer hover:text-AAsecondary duration-300">
+          <span className="whitespace-nowrap text-white hover:cursor-pointer hover:text-AAsecondary duration-300">
             {name}
           </span>
         </ReactScrollLink>
@@ -55,7 +56,7 @@ export default function DesktopMenu(props: { finishedLoading: boolean }) {
     return (
       <Link href={`/#${sectionId}`}>
         &gt; {number}.{" "}
-        <span className="text-white hover:cursor-pointer hover:text-AAsecondary duration-300">
+        <span className="whitespace-nowrap text-white hover:cursor-pointer hover:text-AAsecondary duration-300">
           {name}
         </span>
       </Link>
@@ -63,7 +64,7 @@ export default function DesktopMenu(props: { finishedLoading: boolean }) {
   };
 
   return (
-    <div className="font-mono text-xs md:flex hidden flex-row items-center space-x-8">
+    <div className="font-mono text-[11px] lg:text-xs md:flex hidden flex-row items-center space-x-3 lg:space-x-8">
       <motion.div
         initial={{
           y: -40,
@@ -139,7 +140,7 @@ export default function DesktopMenu(props: { finishedLoading: boolean }) {
       >
         <Link href="/blog">
           &gt; 04.{" "}
-          <span className="text-white hover:cursor-pointer hover:text-AAsecondary duration-300">
+          <span className="whitespace-nowrap text-white hover:cursor-pointer hover:text-AAsecondary duration-300">
             Blogs
           </span>
         </Link>
@@ -164,26 +165,23 @@ export default function DesktopMenu(props: { finishedLoading: boolean }) {
         {renderNavItem("05", "Contact", "GetInTouchSection")}
       </motion.span>
 
-      <a href="/resume.pdf" target="_blank" rel="noreferrer">
-        <motion.button
-          initial={{
-            y: -40,
-            opacity: 0,
-          }}
-          animate={{
-            y: 0,
-            opacity: 1,
-          }}
-          transition={{
-            type: "spring",
-            duration: props.finishedLoading ? 0 : 1.2,
-            delay: props.finishedLoading ? 0 : 10.4,
-          }}
-          className="text-AAsecondary border border-spacing-2 py-2 px-3 rounded-sm border-AAsecondary hover:bg-ResumeButtonHover"
-        >
-          Resume
-        </motion.button>
-      </a>
+      <motion.div
+        initial={{
+          y: -40,
+          opacity: 0,
+        }}
+        animate={{
+          y: 0,
+          opacity: 1,
+        }}
+        transition={{
+          type: "spring",
+          duration: props.finishedLoading ? 0 : 1.2,
+          delay: props.finishedLoading ? 0 : 10.4,
+        }}
+      >
+        <ResumeDropdown />
+      </motion.div>
     </div>
   );
 }

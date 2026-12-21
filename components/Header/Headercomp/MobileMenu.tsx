@@ -1,5 +1,6 @@
 import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
 import { Link } from "react-scroll";
+import ResumeDownloadButtons from "../../CustomComponents/ResumeDownloadButtons";
 const MobileMenu = props => {
   const closeMenu = () => {
     props.setRotate(!props.rotate);
@@ -89,14 +90,10 @@ const MobileMenu = props => {
               Contact
             </span>
           </Link>
-          <a href={"/resume.pdf"} target={"_blank"} rel="noreferrer">
-            <button
-              className="rounded border font-Text2  border-AAsecondary
-           hover:bg-ResumeButtonHover py-2 sm:py-4 px-5 sm:px-10 text-xs text-AAsecondary"
-            >
-              Resume
-            </button>
-          </a>
+          <ResumeDownloadButtons
+            variant="mobile"
+            onSelect={() => closeMenu()}
+          />
         </div>
       </motion.div>
     </>
